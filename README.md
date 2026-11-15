@@ -389,10 +389,9 @@ Then:
 ##### One-time Cloudflare setup
 
 The fixed domain must be a zone on your Cloudflare account. The public hostname
-points at the local origin `https://app:8443` and needs three origin settings —
-`Origin Server Name: localhost`, `HTTP Host Header: localhost:8443` and
-`No TLS Verify` — because Caddy serves the site only on `localhost` with a
-self-signed certificate.
+points at the local origin `https://app:8443` and needs three origin settings:
+`Origin Server Name: localhost`, `HTTP Host Header: maho.example.com` and
+`No TLS Verify` enabled.
 
 1. Zero Trust → **Networks → Tunnels → Create a tunnel** → type **Cloudflared**.
    Name it and **Save**; copy the **token** shown on the next page.
@@ -400,7 +399,7 @@ self-signed certificate.
    - Subdomain/Domain: your fixed hostname (e.g. `maho.example.com`);
    - Service: **HTTPS**, URL `app:8443`.
 3. **Additional application settings**:
-   - HTTP Settings → **HTTP Host Header**: `localhost:8443`;
+   - HTTP Settings → **HTTP Host Header**: `maho.example.com`;
    - TLS → **Origin Server Name**: `localhost`;
    - TLS → **No TLS Verify**: **Enabled**.
 4. **Save**. Cloudflare creates the DNS record automatically.
