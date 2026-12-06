@@ -6,10 +6,11 @@ services:
       args:
         PHP_VERSION: ${HARBOR_PHP_VERSION:-8.5}
         DEBIAN_VARIANT: ${HARBOR_DEBIAN_VARIANT:-trixie}
+        NODE_VERSION: ${HARBOR_NODE_VERSION:-22.14.0}
         HARBOR_PHP_EXTENSIONS: ${HARBOR_PHP_EXTENSIONS:-}
         MAHO_UID: ${HARBOR_UID:-1000}
         MAHO_GID: ${HARBOR_GID:-1000}
-    image: maho-harbor/${HARBOR_PROJECT_NAME:-harbor}:app-php${HARBOR_PHP_VERSION:-8.5}-trixie
+    image: maho-harbor/${HARBOR_PROJECT_NAME:-harbor}:app-php${HARBOR_PHP_VERSION:-8.5}-node${HARBOR_NODE_VERSION:-22.14.0}-${HARBOR_DEBIAN_VARIANT:-trixie}
     depends_on:
       db:
         condition: service_healthy

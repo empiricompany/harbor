@@ -104,6 +104,16 @@ for service in app db mailpit cron redis adminer; do
 done
 assert_contains "$TMP/up.log" ' up -d '
 
+# The app image tag must encode every build input that changes the runtime,
+# and each one must also reach the build as an arg.
+app_stub=$PACKAGE/resources/stubs/app.yaml
+assert_contains "$app_stub" "PHP_VERSION: \${HARBOR_PHP_VERSION:-"
+assert_contains "$app_stub" "DEBIAN_VARIANT: \${HARBOR_DEBIAN_VARIANT:-"
+assert_contains "$app_stub" "NODE_VERSION: \${HARBOR_NODE_VERSION:-"
+assert_contains "$app_stub" ":app-php\${HARBOR_PHP_VERSION:-"
+assert_contains "$app_stub" "-node\${HARBOR_NODE_VERSION:-"
+assert_contains "$app_stub" "-\${HARBOR_DEBIAN_VARIANT:-"
+
 run_harbor services remove redis
 [ "$(grep -c '^HARBOR_PROFILES=adminer$' "$PROJECT/.harbor/.env")" -eq 1 ] ||
 	fail 'remove did not leave adminer active'

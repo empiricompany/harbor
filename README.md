@@ -238,7 +238,7 @@ Check the runtime that is actually in use:
 ./vendor/bin/harbor exec --service app php -v
 ```
 
-Refreshing the images does not touch data: the database volume, `var/`, and the generated `.harbor/` files survive, so no `migrate` or reinstall is needed. Changing `HARBOR_PHP_VERSION` also changes the image tag, so the new image is built from scratch and the previous `maho-harbor/<project>:app-php<old>` image is left behind (`docker image prune` removes it). When the base image is pinned in a fork or in a CI workflow, update the pin there: `pull` and `--build` cannot override it.
+Refreshing the images does not touch data: the database volume, `var/`, and the generated `.harbor/` files survive, so no `migrate` or reinstall is needed. Changing `HARBOR_PHP_VERSION`, `HARBOR_NODE_VERSION` or `HARBOR_DEBIAN_VARIANT` also changes the image tag (`app-php<php>-node<node>-<variant>`), so the new image is built from scratch and the previous `maho-harbor/<project>:app-*` image is left behind (`docker image prune` removes it). When the base image is pinned in a fork or in a CI workflow, update the pin there: `pull` and `--build` cannot override it.
 
 ### Application tools
 
