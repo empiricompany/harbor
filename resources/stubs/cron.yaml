@@ -1,6 +1,6 @@
 services:
   cron:
-    image: mcuadros/ofelia:0.3.16
+    image: mcuadros/ofelia:0.3
     command: ["daemon", "--docker", "-f", "label=com.docker.compose.project=${HARBOR_PROJECT_NAME:-harbor}"]
     depends_on:
       app:
